@@ -1,0 +1,8 @@
+# NUNCA se sube: llave privada de Sparkle, certificado de firma y su contraseña
+secreto/
+# pesado o local
+vendor/
+publicadas/
+prueba-local/
+*.dmg
+.DS_Store

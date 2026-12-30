@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDEN Studio · Videos con Claude en tu Mac</title>
+<meta name="description" content="EDEN Studio arma tus videos en tu Mac: guion, teleprompter, edición y subtítulos, con tu propia cuenta de Claude.">
+<link rel="icon" href="icono.png">
+<style>
+  :root { --fondo:#F5F5F7; --tarjeta:#FFFFFF; --texto:#1D1D1F; --suave:#6E6E73; --borde:#DCDCE1; --acento:#B86142; --oro:#8D3B1D; --pastilla:#F4E1DA;
+          --degradado: linear-gradient(135deg,#DF9B83,#B26A50 50%,#88452D); }
+  @media (prefers-color-scheme: dark) { :root { --fondo:#1C1C1E; --tarjeta:#262628; --texto:#EDEDEF; --suave:#98989F; --borde:#38383C; --oro:#D78263; --pastilla:#3A2B26; } }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--fondo); color: var(--texto); font: 17px/1.55 -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .ancho { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  nav { position: sticky; top: 0; z-index: 5; backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); background: color-mix(in srgb, var(--fondo) 78%, transparent); border-bottom: 1px solid var(--borde); }
+  nav .ancho { display: flex; align-items: center; gap: 22px; height: 56px; }
+  nav .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
+  nav .marca img { width: 28px; height: 28px; }
+  nav .links { margin-left: auto; display: flex; gap: 20px; font-size: 14.5px; color: var(--suave); }
+  nav .links a { text-decoration: none; } nav .links a:hover { color: var(--texto); }
+  .boton { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 14px; background: var(--degradado); color: #fff; font-weight: 650; text-decoration: none; box-shadow: 0 8px 24px rgba(136,69,45,.25); transition: transform .15s; }
+  .boton:hover { transform: translateY(-1px); }
+  .boton.chico { padding: 8px 14px; border-radius: 10px; font-size: 14px; box-shadow: none; }
+  .boton.claro { background: var(--tarjeta); color: var(--texto); border: 1px solid var(--borde); box-shadow: none; }
+  header.hero { padding: 88px 0 56px; text-align: center; }
+  .hero img.icono { width: 112px; height: 112px; filter: drop-shadow(0 16px 30px rgba(0,0,0,.18)); }
+  h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.035em; margin: 22px 0 14px; }
+  h1 em { font-style: normal; background: var(--degradado); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { font-size: 20px; color: var(--suave); max-width: 640px; margin: 0 auto 30px; }
+  .meta { color: var(--suave); font-size: 13.5px; margin-top: 14px; }
+  section { padding: 64px 0; }
+  h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.025em; margin-bottom: 10px; }
+  .sub { color: var(--suave); margin-bottom: 30px; max-width: 640px; }
+  .demo { aspect-ratio: 16/9; border-radius: 24px; background: var(--tarjeta); border: 1px dashed var(--borde); display: grid; place-items: center; color: var(--suave); text-align: center; overflow: hidden; }
+  .demo video { width: 100%; height: 100%; object-fit: cover; }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 20px; padding: 22px; }
+  .tarjeta .ico { width: 38px; height: 38px; border-radius: 11px; background: var(--pastilla); color: var(--oro); display: grid; place-items: center; font-size: 19px; margin-bottom: 12px; }
+  .tarjeta h3 { font-size: 17px; margin-bottom: 4px; }
+  .tarjeta p { color: var(--suave); font-size: 15px; }
+  .plan { display: flex; flex-direction: column; gap: 10px; }
+  .plan.destacado { border: 2px solid var(--acento); }
+  .plan .precio { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; }
+  .plan .precio small { font-size: 15px; color: var(--suave); font-weight: 500; }
+  .plan ul { list-style: none; color: var(--suave); font-size: 15px; display: grid; gap: 6px; margin: 6px 0 12px; }
+  .plan li::before { content: "✓ "; color: var(--acento); font-weight: 700; }
+  .plan .boton { margin-top: auto; justify-content: center; }
+  .pasos { counter-reset: p; display: grid; gap: 14px; }
+  .paso { display: grid; grid-template-columns: 46px 1fr; gap: 14px; }
+  .paso .n { width: 40px; height: 40px; border-radius: 12px; background: var(--degradado); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  .paso h3 { font-size: 17px; margin-bottom: 4px; }
+  .paso p, .paso li { color: var(--suave); font-size: 15.5px; }
+  .paso ol { padding-left: 18px; }
+  .tecla { padding: 1px 8px; border-radius: 7px; background: var(--pastilla); color: var(--oro); font-weight: 600; white-space: nowrap; font-size: 14.5px; }
+  details { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 16px; padding: 16px 20px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--suave); margin-top: 8px; font-size: 15.5px; }
+  footer { border-top: 1px solid var(--borde); padding: 30px 0 50px; color: var(--suave); font-size: 13.5px; }
+</style>
+</head>
+<body>
+<nav><div class="ancho">
+  <a class="marca" href="#"><img src="icono.png" alt="">EDEN Studio</a>
+  <div class="links"><a href="#funciones">Funciones</a><a href="#instalar">Instalar</a><a href="#preguntas">Preguntas</a></div>
+  <a class="boton chico" href="https://github.com/josuealvaradomar-cpu/eden-studio/releases/latest/download/EDEN-Studio.dmg">Descargar</a>
+</div></nav>
+
+<header class="hero"><div class="ancho">
+  <img class="icono" src="icono.png" alt="EDEN Studio">
+  <h1>Tus videos, <em>armados en tu Mac</em>.</h1>
+  <p class="lead">Pon tu video y recíbelo terminado: mejores tomas, buena voz, mejor color y subtítulos. Todo en tu Mac, con tu propia cuenta de Claude.</p>
+  <a class="boton" href="https://github.com/josuealvaradomar-cpu/eden-studio/releases/latest/download/EDEN-Studio.dmg">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+    Descargar para Mac</a>
+  <div class="meta"><!--V-->Versión 1.0 · 30/12/2026<!--/V--> · Mac con chip Apple · macOS 14 o posterior · Se actualiza sola</div>
+</div></header>
+
+<section id="funciones"><div class="ancho">
+  <h2>Todo el proceso, en un solo lugar</h2>
+  <p class="sub">EDEN Studio hace el trabajo pesado y tú decides. Cada paso se puede usar por separado.</p>
+  <div class="rejilla">
+    <div class="tarjeta"><div class="ico">✎</div><h3>Guion</h3><p>Escribe tu idea y Claude la convierte en guion con tu estilo, más un PDF de lectura.</p></div>
+    <div class="tarjeta"><div class="ico">◉</div><h3>Teleprompter</h3><p>Avanza al ritmo de tu voz. Todo se procesa en tu Mac.</p></div>
+    <div class="tarjeta"><div class="ico">✂︎</div><h3>Edición automática</h3><p>Elige tus mejores tomas, quita errores y silencios, limpia tu voz y mejora el color.</p></div>
+    <div class="tarjeta"><div class="ico">Aa</div><h3>Subtítulos y animación</h3><p>Subtítulos con tu estilo, listos para publicar.</p></div>
+    <div class="tarjeta"><div class="ico">⟳</div><h3>Pedir cambios</h3><p>Escribe qué quieres cambiar en un video terminado y adjunta tus imágenes.</p></div>
+    <div class="tarjeta"><div class="ico">◎</div><h3>Perfiles</h3><p>Tu perfil llega listo, con tus colores y tu estilo.</p></div>
+  </div>
+</div></section>
+
+<section id="instalar"><div class="ancho">
+  <h2>Instalar en 3 pasos</h2>
+  <p class="sub">Sólo la primera vez. Después, las versiones nuevas te llegan solas con un aviso.</p>
+  <div class="pasos">
+    <div class="tarjeta paso"><div class="n">1</div><div><h3>Descarga y arrastra a Aplicaciones</h3><p>Abre «EDEN-Studio.dmg» y arrastra EDEN Studio sobre la carpeta Aplicaciones.</p></div></div>
+    <div class="tarjeta paso"><div class="n">2</div><div><h3>La primera vez, «Abrir de todos modos»</h3>
+      <ol><li>Abre EDEN Studio. Saldrá «No se abrió “EDEN Studio”»: dale <span class="tecla">Listo</span> (no «Mover al basurero»).</li>
+          <li>Ve a <b>Ajustes del Sistema › Privacidad y seguridad</b> y baja hasta <b>Seguridad</b>.</li>
+          <li>Dale <span class="tecla">Abrir de todos modos</span>, escribe tu contraseña y confirma.</li></ol></div></div>
+    <div class="tarjeta paso"><div class="n">3</div><div><h3>Entra con tu código</h3><p>Escribe el código que te dio EDEN y conecta tu cuenta de Claude. Lo demás se descarga y se acomoda solo (unos 4 GB, una sola vez).</p></div></div>
+  </div>
+  <p style="margin-top:20px"><a href="Como-instalar-EDEN-Studio.pdf">Descargar la guía en PDF</a></p>
+</div></section>
+
+<section id="preguntas"><div class="ancho">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Qué necesito?</summary><p>Una Mac con chip Apple (M1 o más nuevo), macOS 14 o posterior, 16 GB de memoria (24 GB es lo cómodo), 12 GB libres y una cuenta de Claude Pro o Max.</p></details>
+  <details><summary>¿Por qué macOS dice que no puede verificar la app?</summary><p>Porque EDEN Studio se reparte fuera de la App Store. Es normal: se autoriza una vez con «Abrir de todos modos» y las actualizaciones ya no lo vuelven a pedir.</p></details>
+  <details><summary>¿Mis videos o guiones se suben a algún lado?</summary><p>Tus videos y guiones se guardan en tu Mac, no en EDEN. Para trabajar, Claude recibe con tu propia cuenta lo que necesita: el texto de lo que dices y algunas imágenes. EDEN sólo guarda tu nombre, la configuración de tu app y conteos anónimos de uso (por ejemplo, «se creó un video»), nunca su contenido.</p></details>
+  <details><summary>¿Cómo consigo un código?</summary><p>EDEN Studio es por invitación: el código te lo da EDEN Creative Studio.</p></details>
+  <details><summary>¿Cómo se actualiza?</summary><p>La app revisa una vez al día. Cuando hay versión nueva te muestra un aviso con el botón «Instalar actualización». También está en EDEN Studio › Buscar actualizaciones…</p></details>
+  <details><summary>¿Cómo la quito?</summary><p>Borra la app de Aplicaciones y la carpeta oculta «.eden-studio» de tu carpeta de inicio.</p></details>
+</div></section>
+
+<footer><div class="ancho">© EDEN Creative Studio · <a href="appcast.xml">Feed de actualizaciones</a></div></footer>
+
+<script>
+</script>
+</body>
+</html>
